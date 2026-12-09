@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+मैं आपके कोड में Fi<!DOCTYPE html>
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
@@ -24,12 +24,26 @@ h2{margin:0;font-size:23px}.search{border:1px solid var(--line);background:white
 .panel{margin-top:30px;background:white;border:1px solid var(--line);border-radius:18px;padding:18px}.panel h2{margin-bottom:12px}.empty{color:var(--muted);padding:12px 0}.cart-line{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.qty{display:flex;align-items:center;gap:8px}.qty button{padding:3px 9px;background:#edf7ee;color:var(--green)}.total{display:flex;justify-content:space-between;font-weight:850;font-size:18px;padding:15px 0}
 form{display:grid;grid-template-columns:1fr 1fr;gap:10px}input,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;font:inherit}textarea{grid-column:1/-1;min-height:75px}.primary{background:var(--green);color:white}.primary:disabled{opacity:.45;cursor:not-allowed}
 .note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:10px}.footer{text-align:center;color:var(--muted);font-size:13px;padding:25px 10px}
+.auth-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.auth-btn{background:#dcfce7;color:#14532d}.user-label{font-size:12px;color:#dcfce7;max-width:140px;overflow-wrap:anywhere}
+.modal{position:fixed;inset:0;background:#0009;display:grid;place-items:center;padding:16px;z-index:20}.modal.hidden{display:none}
+.modal-box{background:white;color:var(--ink);width:min(430px,100%);padding:20px;border-radius:18px;box-shadow:0 15px 45px #0004}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.modal-head h2{font-size:21px}.close-btn{background:#edf2ed;color:#26352a;padding:6px 11px}
+.auth-input{margin:8px 0}.auth-status{font-size:13px;line-height:1.5;min-height:20px;color:var(--green);margin:10px 0}.otp-area{display:none}.otp-area.show{display:block}
+#recaptcha-container{margin:12px 0;min-height:1px}
 @media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}.hero-art{display:none}}
-@media(max-width:430px){.grid{gap:9px}.photo{height:105px;font-size:52px}.info{padding:10px}.info h3{font-size:15px}.hero{padding:25px 20px}form{grid-template-columns:1fr}}
+@media(max-width:430px){.grid{gap:9px}.photo{height:105px;font-size:52px}.info{padding:10px}.info h3{font-size:15px}.hero{padding:25px 20px}form{grid-template-columns:1fr}header{padding:12px}.brand{font-size:21px}.auth-actions{gap:5px}.auth-btn,.cart-btn{padding:8px 9px;font-size:13px}.user-label{max-width:85px}}
 </style>
 </head>
 <body>
-<header><div><div class="brand">🌱 Farm<span>Setu</span></div><div class="tag">खेत से सीधे आपके घर तक</div></div><button class="cart-btn" onclick="document.querySelector('#cart').scrollIntoView({behavior:'smooth'})">🛒 कार्ट <span id="cartCount">0</span></button></header>
+<header>
+  <div><div class="brand">🌱 Farm<span>Setu</span></div><div class="tag">खेत से सीधे आपके घर तक</div></div>
+  <div class="auth-actions">
+    <span id="userLabel" class="user-label">Guest</span>
+    <button class="auth-btn" id="loginOpen" type="button">Login / Signup</button>
+    <button class="auth-btn" id="logoutBtn" type="button" style="display:none">Logout</button>
+    <button class="cart-btn" onclick="document.querySelector('#cart').scrollIntoView({behavior:'smooth'})">🛒 कार्ट <span id="cartCount">0</span></button>
+  </div>
+</header>
 <main>
 <section class="hero"><div><span class="pill">LOCAL FARM • FRESH DAILY</span><h1>ताजगी अब आपके दरवाज़े पर।</h1><p>कोचस और आसपास के इलाकों के लिए ताजी सब्जियाँ और फल। स्थानीय किसानों से, आपके घर तक।</p><button class="cart-btn" onclick="document.querySelector('#products').scrollIntoView({behavior:'smooth'})">खरीदारी शुरू करें ↓</button></div><div class="hero-art">🥬 🥕 🍅</div></section>
 <div class="delivery"><span>📍</span><div><small>अभी सेवा क्षेत्र</small><strong>कोचस, रोहतास, बिहार</strong></div></div>
@@ -39,10 +53,27 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:10px}input,textarea{width:10
 <section class="panel" id="cart"><h2>🛒 आपका कार्ट</h2><div id="cartItems" class="empty">अभी कार्ट खाली है।</div><div class="total"><span>कुल अनुमानित राशि</span><span id="total">₹0</span></div>
 <h2 style="font-size:19px;margin:8px 0 12px">डिलीवरी की जानकारी</h2>
 <form id="orderForm"><input id="customer" placeholder="आपका नाम" required><input id="phone" inputmode="numeric" placeholder="मोबाइल नंबर" required pattern="[0-9]{10}" title="10 अंकों का मोबाइल नंबर लिखें"><textarea id="address" placeholder="पूरा पता और गाँव/मोहल्ला" required></textarea><button class="primary" id="orderBtn" type="submit" disabled>ऑर्डर विवरण तैयार करें</button></form>
-<div class="note">यह शुरुआती डेमो है। अभी ऑनलाइन पेमेंट, लाइव ऑर्डर भेजना और डिलीवरी ट्रैकिंग चालू नहीं हैं। फॉर्म जमा करने पर ऑर्डर का सारांश बनेगा; यह अपने-आप कंपनी तक नहीं पहुँचेगा। कीमतें केवल नमूने के लिए हैं।</div><pre id="summary" style="white-space:pre-wrap;display:none;background:#f3f8f3;padding:12px;border-radius:10px"></pre><button id="copyBtn" class="primary" style="display:none" onclick="copySummary()">ऑर्डर सारांश कॉपी करें</button>
+<div class="note">ऑर्डर विवरण बनाने के लिए पहले मोबाइल OTP से Login करें। यह शुरुआती डेमो है; अभी ऑनलाइन पेमेंट, लाइव ऑर्डर भेजना और डिलीवरी ट्रैकिंग चालू नहीं हैं। कीमतें केवल नमूने के लिए हैं।</div><pre id="summary" style="white-space:pre-wrap;display:none;background:#f3f8f3;padding:12px;border-radius:10px"></pre><button id="copyBtn" class="primary" style="display:none" onclick="copySummary()">ऑर्डर सारांश कॉपी करें</button>
 </section>
 <div class="footer">© 2026 FarmSetu • कोचस, बिहार<br>स्थानीय किसानों का साथ, ताज़गी हर घर के पास।</div>
 </main>
+
+<div class="modal hidden" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+  <div class="modal-box">
+    <div class="modal-head"><h2 id="authTitle">मोबाइल OTP Login / Signup</h2><button class="close-btn" id="loginClose" type="button">✕</button></div>
+    <p class="note">अपना मोबाइल नंबर +91 के साथ लिखें। Firebase आपके नंबर पर OTP भेजेगा।</p>
+    <input class="auth-input" id="phoneInput" type="tel" placeholder="+91 9876543210" autocomplete="tel">
+    <div id="recaptcha-container"></div>
+    <button class="primary" id="sendOtp" type="button">OTP भेजें</button>
+    <div class="otp-area" id="otpArea">
+      <input class="auth-input" id="otpInput" inputmode="numeric" maxlength="6" placeholder="6 अंकों का OTP">
+      <button class="primary" id="verifyOtp" type="button">OTP Verify करें</button>
+    </div>
+    <div class="auth-status" id="loginStatus" aria-live="polite"></div>
+    <p class="note">OTP SMS सेवा Firebase की उपलब्धता और SMS सीमाओं पर निर्भर है।</p>
+  </div>
+</div>
+
 <script>
 const products=[
 {id:1,name:"आलू",cat:"सब्जियाँ",price:25,unit:"1 किलो",emoji:"🥔"},
@@ -60,8 +91,118 @@ function renderProducts(){let q=document.getElementById('search').value.trim();l
 function add(id){cart[id]=(cart[id]||0)+1;renderCart()}
 function change(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];renderCart()}
 function renderCart(){let entries=Object.entries(cart);let count=entries.reduce((s,[id,n])=>s+n,0),sum=entries.reduce((s,[id,n])=>s+products.find(p=>p.id==id).price*n,0);document.getElementById('cartCount').textContent=count;document.getElementById('total').textContent='₹'+sum;document.getElementById('orderBtn').disabled=count===0;document.getElementById('cartItems').className=entries.length?'':'empty';document.getElementById('cartItems').innerHTML=entries.length?entries.map(([id,n])=>{let p=products.find(x=>x.id==id);return `<div class="cart-line"><div><b>${p.name}</b><div class="unit">₹${p.price} × ${n}</div></div><div class="qty"><button onclick="change(${id},-1)">−</button>${n}<button onclick="change(${id},1)">+</button></div></div>`}).join(''):'अभी कार्ट खाली है।'}
-document.getElementById('orderForm').addEventListener('submit',e=>{e.preventDefault();if(!Object.keys(cart).length)return;let lines=Object.entries(cart).map(([id,n])=>{let p=products.find(x=>x.id==id);return `${p.name} (${p.unit}) × ${n} = ₹${p.price*n}`}).join('\n');let total=Object.entries(cart).reduce((s,[id,n])=>s+products.find(p=>p.id==id).price*n,0);let summary=`FarmSetu ऑर्डर अनुरोध\nनाम: ${customer.value}\nमोबाइल: ${phone.value}\nपता: ${address.value}\n\n${lines}\n\nकुल अनुमानित राशि: ₹${total}\nनोट: यह डेमो ऑर्डर है; पुष्टि अभी नहीं हुई है।`;document.getElementById('summary').textContent=summary;document.getElementById('summary').style.display='block';document.getElementById('copyBtn').style.display='inline-block'});
+document.getElementById('orderForm').addEventListener('submit',e=>{e.preventDefault();if(!Object.keys(cart).length)return;let lines=Object.entries(cart).map(([id,n])=>{let p=products.find(x=>x.id==id);return `${p.name} (${p.unit}) × ${n} = ₹${p.price*n}`}).join('\n');let total=Object.entries(cart).reduce((s,[id,n])=>s+products.find(p=>p.id==id).price*n,0);let summary=`FarmSetu ऑर्डर अनुरोध\nनाम: ${document.getElementById('customer').value}\nमोबाइल: ${document.getElementById('phone').value}\nपता: ${document.getElementById('address').value}\n\n${lines}\n\nकुल अनुमानित राशि: ₹${total}\nनोट: यह डेमो ऑर्डर है; पुष्टि अभी नहीं हुई है।`;document.getElementById('summary').textContent=summary;document.getElementById('summary').style.display='block';document.getElementById('copyBtn').style.display='inline-block'});
 function copySummary(){navigator.clipboard.writeText(document.getElementById('summary').textContent).then(()=>alert('ऑर्डर सारांश कॉपी हो गया।')).catch(()=>alert('कॉपी नहीं हुआ; सारांश को चुनकर कॉपी करें।'))}
 renderProducts();renderCart();
 </script>
-</body></html>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, RecaptchaVerifier, signInWithPhoneNumber, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBIEJClSCuWMJ4GpKynlBartrmeZu3NlTA",
+  authDomain: "farmsetu-6011b.firebaseapp.com",
+  projectId: "farmsetu-6011b",
+  storageBucket: "farmsetu-6011b.firebasestorage.app",
+  messagingSenderId: "949044358660",
+  appId: "1:949044358660:web:79c33ef48e9b9d72cb4f51",
+  measurementId: "G-H40TXDYFVE"
+};
+
+const $ = id => document.getElementById(id);
+const modal = $("loginModal");
+let auth, confirmationResult = null, recaptchaVerifier = null;
+
+function showStatus(message, isError=false) {
+  $("loginStatus").textContent = message;
+  $("loginStatus").style.color = isError ? "#b42318" : "#166534";
+}
+function openLogin() {
+  modal.classList.remove("hidden");
+  showStatus("");
+}
+function closeLogin() {
+  modal.classList.add("hidden");
+}
+$("loginOpen").addEventListener("click", openLogin);
+$("loginClose").addEventListener("click", closeLogin);
+modal.addEventListener("click", e => { if (e.target === modal) closeLogin(); });
+
+try {
+  const app = initializeApp(firebaseConfig);
+  auth = getAuth(app);
+
+  onAuthStateChanged(auth, user => {
+    $("userLabel").textContent = user ? (user.phoneNumber || "Logged in") : "Guest";
+    $("loginOpen").style.display = user ? "none" : "inline-block";
+    $("logoutBtn").style.display = user ? "inline-block" : "none";
+    if (user && user.phoneNumber) {
+      $("phone").value = user.phoneNumber.replace(/^\+91/, "");
+    }
+  });
+} catch (error) {
+  showStatus("Firebase शुरू नहीं हो पाया: " + error.message, true);
+}
+
+$("sendOtp").addEventListener("click", async () => {
+  if (!auth) { showStatus("Firebase सेटअप में समस्या है।", true); return; }
+  let phone = $("phoneInput").value.trim().replace(/\s|-/g, "");
+  if (/^[6-9]\d{9}$/.test(phone)) phone = "+91" + phone;
+  if (!/^\+[1-9]\d{7,14}$/.test(phone)) {
+    showStatus("सही मोबाइल नंबर लिखें, जैसे +91 9876543210", true);
+    return;
+  }
+  $("sendOtp").disabled = true;
+  try {
+    if (!recaptchaVerifier) {
+      recaptchaVerifier = new RecaptchaVerifier(auth, "recaptcha-container", {size:"normal"});
+    }
+    confirmationResult = await signInWithPhoneNumber(auth, phone, recaptchaVerifier);
+    $("otpArea").classList.add("show");
+    showStatus("OTP भेज दिया गया है। SMS देखकर OTP दर्ज करें।");
+  } catch (error) {
+    showStatus("OTP नहीं भेजा जा सका: " + (error.message || error.code), true);
+    if (recaptchaVerifier) {
+      try { await recaptchaVerifier.clear(); } catch (_) {}
+      recaptchaVerifier = null;
+      $("recaptcha-container").innerHTML = "";
+    }
+  } finally {
+    $("sendOtp").disabled = false;
+  }
+});
+
+$("verifyOtp").addEventListener("click", async () => {
+  const otp = $("otpInput").value.trim();
+  if (!confirmationResult) { showStatus("पहले OTP भेजें।", true); return; }
+  if (!/^\d{6}$/.test(otp)) { showStatus("6 अंकों का OTP दर्ज करें।", true); return; }
+  $("verifyOtp").disabled = true;
+  try {
+    await confirmationResult.confirm(otp);
+    showStatus("Login सफल हो गया!");
+    closeLogin();
+  } catch (error) {
+    showStatus("OTP सही नहीं है या समय समाप्त हो गया: " + (error.message || error.code), true);
+  } finally {
+    $("verifyOtp").disabled = false;
+  }
+});
+
+$("logoutBtn").addEventListener("click", async () => {
+  try { await signOut(auth); showStatus("आप Logout हो गए हैं।"); }
+  catch (error) { alert("Logout नहीं हो पाया: " + error.message); }
+});
+
+// Login के बिना ऑर्डर सारांश बनाने से रोकें।
+$("orderForm").addEventListener("submit", e => {
+  if (!auth || !auth.currentUser) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    openLogin();
+    showStatus("ऑर्डर विवरण बनाने से पहले मोबाइल OTP Login करें।");
+  }
+}, true);
+</script>
+</body>
+</html>
