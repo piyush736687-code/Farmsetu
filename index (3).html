@@ -1,63 +1,287 @@
-</body></html><!doctype html>
+<!DOCTYPE html>
 <html lang="hi">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#14532d"><title>FarmSetu | खेत से सीधे आपके घर तक</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14532d">
+<title>FarmSetu | खेत से सीधे आपके घर तक</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#f7faf7;color:#17221a}header{background:#14532d;color:#fff;padding:13px 17px;display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:0;z-index:5}.brand{font-size:24px;font-weight:850}.brand span{color:#86efac}.tag{font-size:12px;color:#dcfce7}button{font:inherit;cursor:pointer;border:0;border-radius:11px;padding:10px 13px;font-weight:700}.auth-btn{background:#dcfce7;color:#14532d}.cart-btn{background:white;color:#14532d}.primary{background:#166534;color:white}.auth-actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.user-label{font-size:12px;color:#dcfce7;max-width:115px;overflow-wrap:anywhere}main{max-width:1100px;margin:auto;padding:22px 16px 50px}.hero{background:linear-gradient(115deg,#14532d,#23834a);color:#fff;border-radius:22px;padding:30px;display:grid;grid-template-columns:1.4fr .8fr;align-items:center;gap:15px}.hero h1{font-size:clamp(28px,5vw,46px);line-height:1.13;margin:12px 0}.hero p{color:#e2fbe9}.hero-art{text-align:center;font-size:70px}.pill{display:inline-block;background:#dcfce7;color:#14532d;padding:6px 10px;border-radius:30px;font-size:12px;font-weight:800}.delivery,.panel{margin:18px 0;background:white;border:1px solid #e3ebe4;border-radius:16px;padding:15px}.delivery small{display:block;color:#66736a}.delivery strong,.price{color:#166534}.toolbar{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin:25px 0 14px}h2{margin:0;font-size:22px}input,textarea{width:100%;padding:12px;border:1px solid #dce6dd;border-radius:11px;font:inherit;background:#fff}.search{width:auto;min-width:min(100%,260px)}.filters{display:flex;gap:8px;margin-bottom:15px;flex-wrap:wrap}.filter{background:#fff;border:1px solid #dce6dd;color:#34483a}.filter.active{background:#166534;color:#fff}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card{background:#fff;border:1px solid #e3ebe4;border-radius:15px;overflow:hidden}.photo{height:120px;background:#eff8ef;display:grid;place-items:center;font-size:60px}.info{padding:12px}.info h3{margin:0 0 3px;font-size:17px}.unit,.note{font-size:12px;color:#66736a}.price-row{display:flex;justify-content:space-between;align-items:center;margin-top:10px}.add{background:#dcfce7;color:#14532d;padding:8px 12px}.empty{color:#66736a;padding:12px 0}.cart-line{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #e8eee8}.qty{display:flex;gap:7px;align-items:center}.qty button{padding:3px 8px;background:#edf7ee;color:#14532d}.total{display:flex;justify-content:space-between;font-weight:800;font-size:18px;padding:14px 0}form.order{display:grid;grid-template-columns:1fr 1fr;gap:10px}form.order textarea{grid-column:1/-1;min-height:70px}.note{line-height:1.5;margin-top:9px}.footer{text-align:center;color:#66736a;font-size:13px;padding:22px}.modal{position:fixed;inset:0;background:#0009;display:grid;place-items:center;padding:15px;z-index:10}.modal.hidden{display:none}.modal-box{width:min(440px,100%);max-height:92vh;overflow:auto;background:white;border-radius:18px;padding:19px}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.modal-head h2{font-size:21px}.close{background:#edf2ed;padding:6px 10px}.tabs{display:flex;gap:8px;margin:12px 0}.tabs button{flex:1}.tabs .selected{background:#166534;color:white}.auth-field{margin:8px 0}.hidden-field{display:none!important}.auth-status{min-height:22px;font-size:13px;color:#166534;line-height:1.5;margin:8px 0}.link-btn{padding:4px 0;background:transparent;color:#166534;text-decoration:underline}.modal-actions{display:flex;gap:8px;flex-wrap:wrap}.modal-actions button{flex:1}
-@media(max-width:780px){.grid{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}.hero-art{display:none}}@media(max-width:430px){header{padding:10px}.brand{font-size:20px}.auth-btn,.cart-btn{font-size:12px;padding:8px}.user-label{max-width:65px}.grid{gap:9px}.photo{height:100px;font-size:50px}.info{padding:9px}form.order{grid-template-columns:1fr}form.order textarea{grid-column:auto}}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,Arial,sans-serif;background:#f7faf7;color:#17221a}
+header{background:#14532d;color:#fff;padding:13px 17px;display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
+.brand{font-size:24px;font-weight:850}.brand span{color:#86efac}.tag{font-size:12px;color:#dcfce7}
+button{font:inherit;cursor:pointer;border:0;border-radius:11px;padding:10px 13px;font-weight:700}
+.auth-btn{background:#dcfce7;color:#14532d}.cart-btn{background:white;color:#14532d}.primary{background:#166534;color:white}
+.auth-actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.user-label{font-size:12px;color:#dcfce7;max-width:115px;overflow-wrap:anywhere}
+main{max-width:1100px;margin:auto;padding:22px 16px 35px}
+.hero{background:linear-gradient(115deg,#14532d,#23834a);color:#fff;border-radius:22px;padding:30px;display:grid;grid-template-columns:1.4fr .8fr;align-items:center;gap:15px}
+.hero h1{font-size:clamp(28px,5vw,46px);line-height:1.13;margin:12px 0}.hero p{color:#e2fbe9;line-height:1.6}.hero-art{text-align:center;font-size:70px}
+.pill{display:inline-block;background:#dcfce7;color:#14532d;padding:6px 10px;border-radius:30px;font-size:12px;font-weight:800}
+.delivery,.panel{margin:18px 0;background:white;border:1px solid #e3ebe4;border-radius:16px;padding:15px}
+.delivery small{display:block;color:#66736a}.delivery strong,.price{color:#166534}
+.toolbar{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin:25px 0 14px}
+h2{margin:0;font-size:22px}
+input,textarea{width:100%;padding:12px;border:1px solid #dce6dd;border-radius:11px;font:inherit;background:#fff}
+.search{width:auto;min-width:min(100%,260px)}
+.filters{display:flex;gap:8px;margin-bottom:15px;flex-wrap:wrap}
+.filter{background:#fff;border:1px solid #dce6dd;color:#34483a}.filter.active{background:#166534;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{background:#fff;border:1px solid #e3ebe4;border-radius:15px;overflow:hidden}
+.photo{height:120px;background:#eff8ef;display:grid;place-items:center;font-size:60px}
+.info{padding:12px}.info h3{margin:0 0 3px;font-size:17px}.unit,.note{font-size:12px;color:#66736a}
+.price-row{display:flex;justify-content:space-between;align-items:center;margin-top:10px}.add{background:#dcfce7;color:#14532d;padding:8px 12px}
+.empty{color:#66736a;padding:12px 0}
+.cart-line{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #e8eee8}
+.qty{display:flex;gap:7px;align-items:center}.qty button{padding:3px 8px;background:#edf7ee;color:#14532d}
+.total{display:flex;justify-content:space-between;font-weight:800;font-size:18px;padding:14px 0}
+form.order{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+form.order textarea{grid-column:1/-1;min-height:70px}
+.note{line-height:1.5;margin-top:9px}
+.footer{background:#14532d;color:#fff;text-align:center;padding:25px 15px;margin-top:25px}
+.footer h2{color:#86efac;margin-bottom:12px}.footer p{margin:8px 0}.footer a{color:#dcfce7;font-weight:800}
+.modal{position:fixed;inset:0;background:#0009;display:grid;place-items:center;padding:15px;z-index:10}
+.modal.hidden{display:none}.modal-box{width:min(440px,100%);max-height:92vh;overflow:auto;background:white;border-radius:18px;padding:19px}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.modal-head h2{font-size:21px}.close{background:#edf2ed;padding:6px 10px}
+.tabs{display:flex;gap:8px;margin:12px 0}.tabs button{flex:1}.tabs .selected{background:#166534;color:white}
+.auth-field{margin:8px 0}.hidden-field{display:none!important}
+.auth-status{min-height:22px;font-size:13px;color:#166534;line-height:1.5;margin:8px 0}
+.link-btn{padding:4px 0;background:transparent;color:#166534;text-decoration:underline}
+@media(max-width:780px){.grid{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}.hero-art{display:none}}
+@media(max-width:430px){header{padding:10px}.brand{font-size:20px}.auth-btn,.cart-btn{font-size:12px;padding:8px}.user-label{max-width:65px}.grid{gap:9px}.photo{height:100px;font-size:50px}.info{padding:9px}form.order{grid-template-columns:1fr}form.order textarea{grid-column:auto}}
 </style>
 </head>
 <body>
 <header>
  <div><div class="brand">🌱 Farm<span>Setu</span></div><div class="tag">खेत से सीधे आपके घर तक</div></div>
- <div class="auth-actions"><span id="userLabel" class="user-label">Guest</span><button class="auth-btn" id="loginOpen">Login / Signup</button><button class="auth-btn" id="logoutBtn" hidden>Logout</button><button class="cart-btn" onclick="document.getElementById('cart').scrollIntoView({behavior:'smooth'})">🛒 कार्ट <span id="cartCount">0</span></button></div>
+ <div class="auth-actions">
+  <span id="userLabel" class="user-label">Guest</span>
+  <button class="auth-btn" id="loginOpen">Login / Signup</button>
+  <button class="auth-btn" id="logoutBtn" hidden>Logout</button>
+  <button class="cart-btn" onclick="document.getElementById('cart').scrollIntoView({behavior:'smooth'})">🛒 कार्ट <span id="cartCount">0</span></button>
+ </div>
 </header>
 <main>
-<section class="hero"><div><span class="pill">LOCAL FARM • FRESH DAILY</span><h1>ताजगी अब आपके दरवाज़े पर।</h1><p>कोचस और आसपास के इलाकों के लिए ताजी सब्जियाँ और फल। स्थानीय किसानों से, आपके घर तक।</p><button class="cart-btn" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">खरीदारी शुरू करें ↓</button></div><div class="hero-art">🥬 🥕 🍅</div></section>
+<section class="hero">
+ <div><span class="pill">LOCAL FARM • FRESH DAILY</span><h1>ताजगी अब आपके दरवाज़े पर।</h1>
+ <p>कोचस और आसपास के इलाकों के लिए ताजी सब्जियाँ और फल। स्थानीय किसानों से, आपके घर तक।</p>
+ <button class="cart-btn" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">खरीदारी शुरू करें ↓</button></div>
+ <div class="hero-art">🥬 🥕 🍅</div>
+</section>
 <div class="delivery">📍 <small>अभी सेवा क्षेत्र</small><strong>कोचस, रोहतास, बिहार</strong></div>
-<section id="products"><div class="toolbar"><h2>आज के ताज़ा उत्पाद</h2><input class="search" id="search" placeholder="🔎 सब्जी या फल खोजें..." oninput="renderProducts()"></div><div class="filters"><button class="filter active" onclick="setFilter('सभी',this)">सभी</button><button class="filter" onclick="setFilter('सब्जियाँ',this)">सब्जियाँ</button><button class="filter" onclick="setFilter('फल',this)">फल</button></div><div class="grid" id="productGrid"></div></section>
-<section class="panel" id="cart"><h2>🛒 आपका कार्ट</h2><div id="cartItems" class="empty">अभी कार्ट खाली है।</div><div class="total"><span>कुल अनुमानित राशि</span><span id="total">₹0</span></div><h2 style="font-size:19px;margin:8px 0 12px">डिलीवरी की जानकारी</h2><form class="order" id="orderForm"><input id="customer" placeholder="आपका नाम" required><input id="orderPhone" placeholder="मोबाइल नंबर (10 अंक)" inputmode="numeric" pattern="[0-9]{10}" required><textarea id="address" placeholder="पूरा पता और गाँव/मोहल्ला" required></textarea><button class="primary" id="orderBtn" type="submit" disabled>ऑर्डर विवरण तैयार करें</button></form><p class="note">यह शुरुआती डेमो है। अभी ऑर्डर सर्वर पर सेव नहीं होता, ऑनलाइन पेमेंट और डिलीवरी ट्रैकिंग चालू नहीं हैं। कीमतें नमूने के लिए हैं।</p><pre id="summary" style="white-space:pre-wrap;display:none;background:#f3f8f3;padding:12px;border-radius:10px"></pre><button id="copyBtn" class="primary" style="display:none" onclick="copySummary()">ऑर्डर सारांश कॉपी करें</button></section>
-<div class="footer">© 2026 FarmSetu • कोचस, बिहार</div>
-</main>
-<div class="modal hidden" id="authModal" role="dialog" aria-modal="true"><div class="modal-box">
- <div class="modal-head"><h2>FarmSetu अकाउंट</h2><button class="close" id="authClose">✕</button></div>
- <div class="tabs"><button id="tabLogin" class="selected">Login</button><button id="tabSignup" class="auth-btn">Signup</button></div>
- <form id="authForm">
-  <div id="nameWrap" class="hidden-field"><input class="auth-field" id="fullName" placeholder="पूरा नाम" autocomplete="name"></div>
-  <div id="phoneWrap" class="hidden-field"><input class="auth-field" id="mobile" type="tel" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" placeholder="मोबाइल नंबर (10 अंक)" autocomplete="tel-national"></div>
-  <input class="auth-field" id="email" type="email" placeholder="ईमेल पता" autocomplete="email" required>
-  <input class="auth-field" id="password" type="password" placeholder="पासवर्ड (कम से कम 6 अक्षर)" minlength="6" autocomplete="current-password" required>
-  <div id="confirmWrap" class="hidden-field"><input class="auth-field" id="confirmPassword" type="password" placeholder="Re-confirm Password" minlength="6" autocomplete="new-password"></div>
-  <button class="primary" id="authSubmit" type="submit" style="width:100%;margin-top:8px">Login करें</button>
+<section id="products">
+ <div class="toolbar"><h2>आज के ताज़ा उत्पाद</h2><input class="search" id="search" placeholder="🔎 सब्जी या फल खोजें..." oninput="renderProducts()"></div>
+ <div class="filters">
+  <button class="filter active" onclick="setFilter('सभी',this)">सभी</button>
+  <button class="filter" onclick="setFilter('सब्जियाँ',this)">सब्जियाँ</button>
+  <button class="filter" onclick="setFilter('फल',this)">फल</button>
+ </div>
+ <div class="grid" id="productGrid"></div>
+</section>
+<section class="panel" id="cart">
+ <h2>🛒 आपका कार्ट</h2><div id="cartItems" class="empty">अभी कार्ट खाली है।</div>
+ <div class="total"><span>कुल अनुमानित राशि</span><span id="total">₹0</span></div>
+ <h2 style="font-size:19px;margin:8px 0 12px">डिलीवरी की जानकारी</h2>
+ <form class="order" id="orderForm">
+  <input id="customer" placeholder="आपका नाम" required>
+  <input id="orderPhone" placeholder="मोबाइल नंबर (10 अंक)" inputmode="numeric" pattern="[0-9]{10}" required>
+  <textarea id="address" placeholder="पूरा पता और गाँव/मोहल्ला" required></textarea>
+  <button class="primary" id="orderBtn" type="submit" disabled>ऑर्डर विवरण तैयार करें</button>
  </form>
- <div id="forgotWrap"><button class="link-btn" id="forgotBtn" type="button">पासवर्ड भूल गए? Forgot Password</button></div>
- <div class="auth-status" id="authStatus" aria-live="polite"></div>
- <p class="note">Signup में नाम, मोबाइल, ईमेल, पासवर्ड और Re-confirm Password जरूरी हैं। मोबाइल नंबर लिया जाएगा, लेकिन SMS OTP से verify नहीं होगा। Forgot Password पर ईमेल में पासवर्ड रीसेट लिंक भेजा जाएगा।</p>
-</div></div>
+ <p class="note">यह शुरुआती डेमो है। अभी ऑर्डर सर्वर पर सेव नहीं होता, ऑनलाइन पेमेंट और डिलीवरी ट्रैकिंग चालू नहीं हैं। कीमतें नमूने के लिए हैं।</p>
+ <pre id="summary" style="white-space:pre-wrap;display:none;background:#f3f8f3;padding:12px;border-radius:10px"></pre>
+ <button id="copyBtn" class="primary" style="display:none" onclick="copySummary()">ऑर्डर सारांश कॉपी करें</button>
+</section>
+</main>
+<footer class="footer">
+ <h2>🌱 FarmSetu</h2>
+ <p><strong>CEO &amp; Founder: Piyush Choubey</strong></p>
+ <p>📞 Mobile: <a href="tel:7366876357">7366876357</a></p>
+ <p>📍 कोचस, रोहतास, बिहार</p>
+ <p>© 2026 FarmSetu. All Rights Reserved.</p>
+</footer>
+
+<div class="modal hidden" id="authModal" role="dialog" aria-modal="true">
+ <div class="modal-box">
+  <div class="modal-head"><h2>FarmSetu अकाउंट</h2><button class="close" id="authClose">✕</button></div>
+  <div class="tabs"><button id="tabLogin" class="selected">Login</button><button id="tabSignup" class="auth-btn">Signup</button></div>
+  <form id="authForm">
+   <div id="nameWrap" class="hidden-field"><input class="auth-field" id="fullName" placeholder="पूरा नाम" autocomplete="name"></div>
+   <div id="phoneWrap" class="hidden-field"><input class="auth-field" id="mobile" type="tel" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" placeholder="मोबाइल नंबर (10 अंक)" autocomplete="tel-national"></div>
+   <input class="auth-field" id="email" type="email" placeholder="ईमेल पता" autocomplete="email" required>
+   <input class="auth-field" id="password" type="password" placeholder="पासवर्ड (कम से कम 6 अक्षर)" minlength="6" autocomplete="current-password" required>
+   <div id="confirmWrap" class="hidden-field"><input class="auth-field" id="confirmPassword" type="password" placeholder="Re-confirm Password" minlength="6" autocomplete="new-password"></div>
+   <button class="primary" id="authSubmit" type="submit" style="width:100%;margin-top:8px">Login करें</button>
+  </form>
+  <div id="forgotWrap"><button class="link-btn" id="forgotBtn" type="button">पासवर्ड भूल गए? Forgot Password</button></div>
+  <div class="auth-status" id="authStatus" aria-live="polite"></div>
+  <p class="note">Signup में नाम, मोबाइल, ईमेल, पासवर्ड और Re-confirm Password जरूरी हैं। मोबाइल नंबर लिया जाएगा, लेकिन SMS OTP से verify नहीं होगा। Forgot Password पर ईमेल में पासवर्ड रीसेट लिंक भेजा जाएगा।</p>
+ </div>
+</div>
+
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,onAuthStateChanged,signOut,updateProfile,sendPasswordResetEmail} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-const firebaseConfig={apiKey:"AIzaSyBIEJClSCuWMJ4GpKynlBartrmeZu3NlTA",authDomain:"farmsetu-6011b.firebaseapp.com",projectId:"farmsetu-6011b",storageBucket:"farmsetu-6011b.firebasestorage.app",messagingSenderId:"949044358660",appId:"1:949044358660:web:79c33ef48e9b9d72cb4f51",measurementId:"G-H40TXDYFVE"};
+
+const firebaseConfig={
+ apiKey:"AIzaSyBIEJClSCuWMJ4GpKynlBartrmeZu3NlTA",
+ authDomain:"farmsetu-6011b.firebaseapp.com",
+ projectId:"farmsetu-6011b",
+ storageBucket:"farmsetu-6011b.firebasestorage.app",
+ messagingSenderId:"949044358660",
+ appId:"1:949044358660:web:79c33ef48e9b9d72cb4f51",
+ measurementId:"G-H40TXDYFVE"
+};
 const auth=getAuth(initializeApp(firebaseConfig));
-const $=id=>document.getElementById(id);let mode="login",cart={},filter="सभी",summaryText="";
+const $=id=>document.getElementById(id);
+let mode="login",cart={},filter="सभी",summaryText="";
+
 const products=[
-[1,"आलू","सब्जियाँ",25,"1 किलो","🥔"],[2,"टमाटर","सब्जियाँ",30,"1 किलो","🍅"],[3,"प्याज","सब्जियाँ",35,"1 किलो","🧅"],[4,"भिंडी","सब्जियाँ",40,"1 किलो","🥬"],[5,"बैंगन","सब्जियाँ",30,"1 किलो","🍆"],[6,"गोभी","सब्जियाँ",35,"1 पीस","🥦"],[7,"केला","फल",50,"1 दर्जन","🍌"],[8,"सेब","फल",120,"1 किलो","🍎"],[9,"अमरूद","फल",60,"1 किलो","🍐"],[10,"नींबू","फल",5,"1 पीस","🍋"],[11,"हरी मिर्च","सब्जियाँ",50,"1 किलो","🌶️"],[12,"खीरा","सब्जियाँ",30,"1 किलो","🥒"]
+ [1,"आलू","सब्जियाँ",25,"1 किलो","🥔"],
+ [2,"टमाटर","सब्जियाँ",30,"1 किलो","🍅"],
+ [3,"प्याज","सब्जियाँ",35,"1 किलो","🧅"],
+ [4,"भिंडी","सब्जियाँ",40,"1 किलो","🥬"],
+ [5,"बैंगन","सब्जियाँ",30,"1 किलो","🍆"],
+ [6,"गोभी","सब्जियाँ",35,"1 पीस","🥦"],
+ [7,"केला","फल",50,"1 दर्जन","🍌"],
+ [8,"सेब","फल",120,"1 किलो","🍎"],
+ [9,"अमरूद","फल",60,"1 किलो","🍐"],
+ [10,"नींबू","फल",5,"1 पीस","🍋"],
+ [11,"हरी मिर्च","सब्जियाँ",50,"1 किलो","🌶️"],
+ [12,"खीरा","सब्जियाँ",30,"1 किलो","🥒"]
 ];
-function setMode(m){mode=m;$("tabLogin").classList.toggle("selected",m==="login");$("tabSignup").classList.toggle("selected",m==="signup");$("tabLogin").classList.toggle("auth-btn",m!=="login");$("tabSignup").classList.toggle("auth-btn",m!=="signup");["nameWrap","phoneWrap","confirmWrap"].forEach(id=>$(id).classList.toggle("hidden-field",m!=="signup"));$("fullName").required=m==="signup";$("mobile").required=m==="signup";$("confirmPassword").required=m==="signup";$("authSubmit").textContent=m==="signup"?"Signup करें":"Login करें";$("forgotWrap").style.display=m==="login"?"block":"none";$("authStatus").textContent="";}
-$("loginOpen").onclick=()=>{$("authModal").classList.remove("hidden");setMode("login")};$("authClose").onclick=()=>$("authModal").classList.add("hidden");$("tabLogin").onclick=()=>setMode("login");$("tabSignup").onclick=()=>setMode("signup");
-$("authForm").addEventListener("submit",async e=>{e.preventDefault();const email=$("email").value.trim(),password=$("password").value;const status=$("authStatus");status.textContent="कृपया प्रतीक्षा करें…";
-try{if(mode==="signup"){const name=$("fullName").value.trim(),phone=$("mobile").value.trim(),confirm=$("confirmPassword").value;if(!name){throw Error("अपना पूरा नाम लिखें।")}if(!/^[0-9]{10}$/.test(phone)){throw Error("10 अंकों का सही मोबाइल नंबर लिखें।")}if(password.length<6){throw Error("पासवर्ड कम से कम 6 अक्षरों का होना चाहिए।")}if(password!==confirm){throw Error("दोनों पासवर्ड एक जैसे नहीं हैं।")}const cred=await createUserWithEmailAndPassword(auth,email,password);await updateProfile(cred.user,{displayName:name});status.textContent="अकाउंट बन गया। मोबाइल नंबर अभी verify नहीं हुआ है।";}else{await signInWithEmailAndPassword(auth,email,password);status.textContent="Login सफल हुआ।";}setTimeout(()=>$("authModal").classList.add("hidden"),900);}
-catch(err){const messages={"auth/email-already-in-use":"इस ईमेल से अकाउंट पहले से बना है। Login करें।","auth/invalid-email":"ईमेल पता सही नहीं है।","auth/weak-password":"पासवर्ड कमजोर है। कम से कम 6 अक्षर रखें।","auth/invalid-credential":"ईमेल या पासवर्ड गलत है।","auth/too-many-requests":"बहुत बार कोशिश हुई है। थोड़ी देर बाद प्रयास करें।","auth/network-request-failed":"इंटरनेट कनेक्शन जाँचें।"};status.textContent=messages[err.code]||err.message||"अभी प्रक्रिया पूरी नहीं हुई।";}});
-$("forgotBtn").onclick=async()=>{const email=$("email").value.trim();if(!email){$("authStatus").textContent="पहले ऊपर अपना ईमेल पता लिखें।";$("email").focus();return;}try{await sendPasswordResetEmail(auth,email);$("authStatus").textContent="पासवर्ड रीसेट लिंक आपके ईमेल पर भेज दिया गया है। Inbox और Spam/Junk भी देखें।";}catch(err){const m={"auth/invalid-email":"ईमेल पता सही नहीं है।","auth/user-not-found":"इस ईमेल से अकाउंट नहीं मिला।","auth/too-many-requests":"कृपया कुछ देर बाद फिर कोशिश करें।"};$("authStatus").textContent=m[err.code]||err.message||"रीसेट ईमेल नहीं भेजा जा सका।";}};
-$("logoutBtn").onclick=()=>signOut(auth);onAuthStateChanged(auth,user=>{$("userLabel").textContent=user?(user.displayName||user.email):"Guest";$("loginOpen").hidden=!!user;$("logoutBtn").hidden=!user;});
-function renderProducts(){const q=$("search").value.toLowerCase();$("productGrid").innerHTML=products.filter(p=>(filter==="सभी"||p[2]===filter)&&p[1].toLowerCase().includes(q)).map(p=>`<article class="card"><div class="photo">${p[5]}</div><div class="info"><h3>${p[1]}</h3><div class="unit">${p[4]}</div><div class="price-row"><span class="price">₹${p[3]}</span><button class="add" onclick="add(${p[0]})">+ जोड़ें</button></div></div></article>`).join("")||'<p>कोई उत्पाद नहीं मिला।</p>';}
-window.setFilter=(f,el)=>{filter=f;document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));el.classList.add("active");renderProducts();};
-window.add=(id)=>{cart[id]=(cart[id]||0)+1;renderCart();};
-function renderCart(){let count=0,total=0;const rows=products.filter(p=>cart[p[0]]).map(p=>{const qty=cart[p[0]];count+=qty;total+=qty*p[3];return `<div class="cart-line"><span>${p[5]} ${p[1]} × ${qty}</span><span class="qty"><button onclick="changeQty(${p[0]},-1)">−</button><b>₹${qty*p[3]}</b><button onclick="changeQty(${p[0]},1)">+</button></span></div>`;});$("cartItems").innerHTML=rows.join("")||'<div class="empty">अभी कार्ट खाली है।</div>';$("cartCount").textContent=count;$("total").textContent="₹"+total;$("orderBtn").disabled=count===0;}
-window.changeQty=(id,n)=>{cart[id]=(cart[id]||0)+n;if(cart[id]<=0)delete cart[id];renderCart();};
-$("orderForm").onsubmit=e=>{e.preventDefault();const lines=products.filter(p=>cart[p[0]]).map(p=>`${p[1]} x ${cart[p[0]]} = ₹${p[3]*cart[p[0]]}`);const total=products.reduce((s,p)=>s+(cart[p[0]]||0)*p[3],0);summaryText=`FarmSetu ऑर्डर (डेमो)\nनाम: ${$("customer").value}\nमोबाइल: ${$("orderPhone").value}\nपता: ${$("address").value}\n\n${lines.join("\n")}\n\nकुल: ₹${total}\n\nयह ऑर्डर अभी सर्वर पर जमा नहीं हुआ है।`; $("summary").textContent=summaryText;$("summary").style.display="block";$("copyBtn").style.display="inline-block";};
-window.copySummary=async()=>{try{await navigator.clipboard.writeText(summaryText);$("copyBtn").textContent="कॉपी हो गया ✓";}catch{$("copyBtn").textContent="कॉपी नहीं हुआ—टेक्स्ट चुनकर कॉपी करें";}};
-renderProducts();renderCart();
+
+function setMode(m){
+ mode=m;
+ $("tabLogin").classList.toggle("selected",m==="login");
+ $("tabSignup").classList.toggle("selected",m==="signup");
+ $("tabLogin").classList.toggle("auth-btn",m!=="login");
+ $("tabSignup").classList.toggle("auth-btn",m!=="signup");
+ ["nameWrap","phoneWrap","confirmWrap"].forEach(id=>$ (id).classList.toggle("hidden-field",m!=="signup"));
+ $("fullName").required=m==="signup";
+ $("mobile").required=m==="signup";
+ $("confirmPassword").required=m==="signup";
+ $("authSubmit").textContent=m==="signup"?"Signup करें":"Login करें";
+ $("forgotWrap").style.display=m==="login"?"block":"none";
+ $("authStatus").textContent="";
+}
+
+$("loginOpen").onclick=()=>{$("authModal").classList.remove("hidden");setMode("login")};
+$("authClose").onclick=()=>$("authModal").classList.add("hidden");
+$("tabLogin").onclick=()=>setMode("login");
+$("tabSignup").onclick=()=>setMode("signup");
+
+$("authForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const email=$("email").value.trim(),password=$("password").value;
+ const status=$("authStatus");
+ status.textContent="कृपया प्रतीक्षा करें…";
+ try{
+  if(mode==="signup"){
+   const name=$("fullName").value.trim();
+   const phone=$("mobile").value.trim();
+   const confirm=$("confirmPassword").value;
+   if(!name)throw Error("अपना पूरा नाम लिखें।");
+   if(!/^[0-9]{10}$/.test(phone))throw Error("10 अंकों का सही मोबाइल नंबर लिखें।");
+   if(password.length<6)throw Error("पासवर्ड कम से कम 6 अक्षरों का होना चाहिए।");
+   if(password!==confirm)throw Error("दोनों पासवर्ड एक जैसे नहीं हैं।");
+   const cred=await createUserWithEmailAndPassword(auth,email,password);
+   await updateProfile(cred.user,{displayName:name});
+   status.textContent="अकाउंट बन गया। मोबाइल नंबर अभी verify नहीं हुआ है।";
+  }else{
+   await signInWithEmailAndPassword(auth,email,password);
+   status.textContent="Login सफल हुआ।";
+  }
+  setTimeout(()=>$("authModal").classList.add("hidden"),900);
+ }catch(err){
+  const messages={
+   "auth/email-already-in-use":"इस ईमेल से अकाउंट पहले से बना है। Login करें।",
+   "auth/invalid-email":"ईमेल पता सही नहीं है।",
+   "auth/weak-password":"पासवर्ड कमजोर है। कम से कम 6 अक्षर रखें।",
+   "auth/invalid-credential":"ईमेल या पासवर्ड गलत है।",
+   "auth/too-many-requests":"बहुत बार कोशिश हुई है। थोड़ी देर बाद प्रयास करें।",
+   "auth/network-request-failed":"इंटरनेट कनेक्शन जाँचें。",
+   "auth/operation-not-allowed":"Firebase में Email/Password Login चालू करें।"
+  };
+  status.textContent=messages[err.code]||err.message||"अभी प्रक्रिया पूरी नहीं हुई।";
+ }
+});
+
+$("forgotBtn").onclick=async()=>{
+ const email=$("email").value.trim();
+ if(!email){$("authStatus").textContent="पहले ऊपर अपना ईमेल पता लिखें।";$("email").focus();return;}
+ try{
+  await sendPasswordResetEmail(auth,email);
+  $("authStatus").textContent="पासवर्ड रीसेट लिंक आपके ईमेल पर भेज दिया गया है। Inbox और Spam/Junk भी देखें।";
+ }catch(err){
+  const m={
+   "auth/invalid-email":"ईमेल पता सही नहीं है।",
+   "auth/user-not-found":"इस ईमेल से अकाउंट नहीं मिला।",
+   "auth/too-many-requests":"कृपया कुछ देर बाद फिर कोशिश करें।"
+  };
+  $("authStatus").textContent=m[err.code]||err.message||"रीसेट ईमेल नहीं भेजा जा सका।";
+ }
+};
+
+$("logoutBtn").onclick=()=>signOut(auth);
+onAuthStateChanged(auth,user=>{
+ $("userLabel").textContent=user?(user.displayName||user.email):"Guest";
+ $("loginOpen").hidden=!!user;
+ $("logoutBtn").hidden=!user;
+});
+
+function renderProducts(){
+ const q=$("search").value.toLowerCase();
+ $("productGrid").innerHTML=products
+  .filter(p=>(filter==="सभी"||p[2]===filter)&&p[1].toLowerCase().includes(q))
+  .map(p=>`<article class="card"><div class="photo">${p[5]}</div><div class="info"><h3>${p[1]}</h3><div class="unit">${p[4]}</div><div class="price-row"><span class="price">₹${p[3]}</span><button class="add" onclick="add(${p[0]})">+ जोड़ें</button></div></div></article>`)
+  .join("")||"<p>कोई उत्पाद नहीं मिला।</p>";
+}
+window.setFilter=(f,el)=>{
+ filter=f;
+ document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
+ el.classList.add("active");
+ renderProducts();
+};
+window.add=id=>{cart[id]=(cart[id]||0)+1;renderCart();};
+
+function renderCart(){
+ let count=0,total=0;
+ const rows=products.filter(p=>cart[p[0]]).map(p=>{
+  const qty=cart[p[0]];
+  count+=qty;total+=qty*p[3];
+  return `<div class="cart-line"><span>${p[5]} ${p[1]} × ${qty}</span><span class="qty"><button onclick="changeQty(${p[0]},-1)">−</button><b>₹${qty*p[3]}</b><button onclick="changeQty(${p[0]},1)">+</button></span></div>`;
+ });
+ $("cartItems").innerHTML=rows.join("")||'<div class="empty">अभी कार्ट खाली है।</div>';
+ $("cartCount").textContent=count;
+ $("total").textContent="₹"+total;
+ $("orderBtn").disabled=count===0;
+}
+window.changeQty=(id,n)=>{
+ cart[id]=(cart[id]||0)+n;
+ if(cart[id]<=0)delete cart[id];
+ renderCart();
+};
+
+$("orderForm").onsubmit=e=>{
+ e.preventDefault();
+ const lines=products.filter(p=>cart[p[0]]).map(p=>`${p[1]} x ${cart[p[0]]} = ₹${p[3]*cart[p[0]]}`);
+ const total=products.reduce((s,p)=>s+(cart[p[0]]||0)*p[3],0);
+ summaryText=`FarmSetu ऑर्डर (डेमो)\nनाम: ${$("customer").value}\nमोबाइल: ${$("orderPhone").value}\nपता: ${$("address").value}\n\n${lines.join("\n")}\n\nकुल: ₹${total}\n\nयह ऑर्डर अभी सर्वर पर जमा नहीं हुआ है।`;
+ $("summary").textContent=summaryText;
+ $("summary").style.display="block";
+ $("copyBtn").style.display="inline-block";
+};
+window.copySummary=async()=>{
+ try{
+  await navigator.clipboard.writeText(summaryText);
+  $("copyBtn").textContent="कॉपी हो गया ✓";
+ }catch{
+  $("copyBtn").textContent="कॉपी नहीं हुआ—टेक्स्ट चुनकर कॉपी करें";
+ }
+};
+renderProducts();
+renderCart();
 </script>
-</body></html>
+</body>
+</html>
