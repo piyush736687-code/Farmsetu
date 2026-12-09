@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#166534">
+<title>FarmSetu | खेत से सीधे आपके घर तक</title>
+<style>
+:root{--green:#166534;--dark:#14532d;--light:#f0fdf4;--line:#d1d5db;--ink:#17211a}
+*{box-sizing:border-box}body{margin:0;background:#f7faf7;color:var(--ink);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:white;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.wrap{max-width:1100px;margin:auto;padding:14px 16px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:23px;font-weight:800;color:var(--green)}.tag{font-size:12px;color:#53645a}
+button{border:0;border-radius:10px;padding:11px 15px;background:var(--green);color:white;font-weight:700;cursor:pointer}
+button.secondary{background:#e8f5eb;color:var(--dark);border:1px solid #cce5d2}
+button:disabled{opacity:.55;cursor:not-allowed}
+.hero{background:linear-gradient(120deg,#14532d,#248447);color:white;padding:30px 18px;border-radius:18px;margin:20px 0}
+.hero h1{font-size:clamp(25px,5vw,38px);margin:0 0 8px}.hero p{margin:0;opacity:.92}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row input,.row select,input,textarea{font:inherit}
+input,textarea{width:100%;padding:12px;border:1px solid #cbd5d1;border-radius:10px;background:white}
+.search{flex:1;min-width:180px}.filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.filters button{background:#e8f5eb;color:var(--dark)}.filters button.active{background:var(--green);color:white}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:14px}
+.card{background:white;border:1px solid #e1e8e2;border-radius:14px;padding:14px;box-shadow:0 2px 8px #1020100a}
+.emoji{font-size:38px}.card h3{margin:6px 0}.muted{color:#64746a;font-size:13px}.price{font-weight:800;color:var(--green);margin:8px 0}
+.card button{width:100%}.section{margin:22px 0}.section h2{font-size:21px}
+.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:16px;margin:18px 0}
+.cartline{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #edf0ed}
+.qty button{padding:4px 9px}.total{font-size:19px;font-weight:800;text-align:right;margin:14px 0}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.formgrid .full{grid-column:1/-1}
+.hidden{display:none!important}.note{font-size:13px;color:#53645a;line-height:1.5}
+footer{text-align:center;color:#64746a;padding:25px 12px;font-size:13px}
+.modal{position:fixed;inset:0;background:#0008;display:grid;place-items:center;padding:16px;z-index:10}
+.modalbox{background:white;border-radius:16px;padding:20px;width:min(440px,100%);box-shadow:0 15px 50px #0003}
+.modalbox h2{margin-top:0}.close{float:right;background:#eee;color:#222;padding:5px 10px}
+.status{margin:10px 0;font-size:14px;color:#166534;min-height:20px}
+#recaptcha-container{margin:12px 0}
+@media(max-width:600px){.formgrid{grid-template-columns:1fr}.nav .tag{display:none}.hero{margin-top:12px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><div><div class="brand">🌱 FarmSetu</div><div class="tag">खेत से सीधे आपके घर तक</div></div><div class="row"><span id="userLabel" class="muted">Guest</span><button class="secondary" id="loginOpen">Login / Signup</button><button class="secondary hidden" id="logoutBtn">Logout</button></div></div></header>
+<main class="wrap">
+<section class="hero"><h1>ताज़ी उपज, सीधे किसानों से</h1><p>कोचस और आसपास के ग्राहकों के लिए ताज़ी सब्जियाँ और फल।</p><p class="note" style="color:#eaffed;margin-top:10px">📍 सेवा क्षेत्र: कोचस, रोहतास, बिहार</p></section>
+<section class="section"><div class="row"><input class="search" id="search" placeholder="सब्जी या फल खोजें…"><button class="secondary" id="showCart">कार्ट देखें (<span id="cartCount">0</span>)</button></div>
+<div class="filters"><button class="active" data-filter="all">सभी</button><button data-filter="सब्जी">सब्जियाँ</button><button data-filter="फल">फल</button></div>
+<div class="grid" id="products"></div></section>
+<section class="panel" id="cartPanel"><h2>आपका कार्ट</h2><div id="cartItems" class="muted">कार्ट खाली है।</div><div class="total" id="cartTotal">कुल: ₹0</div></section>
+<section class="panel"><h2>ऑर्डर की जानकारी</h2><p class="note">ऑर्डर भेजने के लिए पहले मोबाइल नंबर से Login करें। यह शुरुआती संस्करण ऑर्डर का सारांश तैयार करता है; अभी कोई भुगतान या डिलीवरी ट्रैकिंग नहीं है।</p>
+<form id="orderForm"><div class="formgrid"><input id="customerName" placeholder="आपका नाम" required><input id="customerPhone" placeholder="मोबाइल नंबर" inputmode="numeric" required><textarea class="full" id="customerAddress" placeholder="पूरा पता / गाँव" rows="3" required></textarea></div><button style="margin-top:12px" type="submit">ऑर्डर सारांश तैयार करें</button></form><div id="orderStatus" class="status"></div><textarea id="orderSummary" class="hidden" rows="7" readonly></textarea><button id="copyOrder" class="secondary hidden" type="button">सारांश कॉपी करें</button></section>
+</main>
+<footer>© 2026 FarmSetu · स्थानीय किसानों को ग्राहकों से जोड़ने की पहल</footer>
+
+<div class="modal hidden" id="loginModal"><div class="modalbox"><button class="close" id="loginClose">✕</button><h2>मोबाइल OTP Login</h2><p class="note">भारत का मोबाइल नंबर +91 के साथ दर्ज करें।</p><input id="phoneInput" type="tel" placeholder="+91 9876543210" autocomplete="tel"><div id="recaptcha-container"></div><button id="sendOtp">OTP भेजें</button><div id="otpArea" class="hidden"><p class="note">SMS में आया OTP दर्ज करें।</p><input id="otpInput" inputmode="numeric" maxlength="6" placeholder="6 अंकों का OTP"><button id="verifyOtp" style="margin-top:10px">Verify OTP</button></div><div class="status" id="loginStatus"></div><p class="note">OTP सेवा Firebase Phone Authentication पर निर्भर है। SMS शुल्क/सीमाएँ लागू हो सकती हैं।</p></div></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, RecaptchaVerifier, signInWithPhoneNumber, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+/* Firebase Console > Project settings > Your apps > Config से अपनी values यहाँ भरें। */
+const firebaseConfig = {
+  apiKey: "AIzaSyBIEJClSCuWMJ4GpKynlBartrmeZu3NlTA",
+  authDomain: "farmsetu-6011b.firebaseapp.com",
+  projectId: "farmsetu-6011b",
+  storageBucket: "farmsetu-6011b.firebasestorage.app",
+  messagingSenderId: "949044358660",
+  appId: "1:949044358660:web:79c33ef48e9b9d72cb4f51",
+  measurementId: "G-H40TXDYFVE"
+};
+const firebaseReady = Object.values(firebaseConfig).every(v => v && !v.startsWith("PASTE_"));
+let auth=null, confirmation=null, recaptcha=null;
+const $=id=>document.getElementById(id);
+if(firebaseReady){
+  try{
+    const app=initializeApp(firebaseConfig); auth=getAuth(app);
+    onAuthStateChanged(auth,user=>{
+      $("userLabel").textContent=user ? (user.phoneNumber||"Logged in") : "Guest";
+      $("loginOpen").classList.toggle("hidden",!!user);
+      $("logoutBtn").classList.toggle("hidden",!user);
+      if(user) $("customerPhone").value=user.phoneNumber||"";
+    });
+  }catch(e){$("loginStatus").textContent="Firebase setup error: "+e.message;}
+}else{
+  $("loginStatus").textContent="पहले Firebase Config की छह values भरें।";
+}
+const products=[
+{id:1,name:"आलू",cat:"सब्जी",price:25,unit:"किलो",emoji:"🥔"},
+{id:2,name:"प्याज",cat:"सब्जी",price:30,unit:"किलो",emoji:"🧅"},
+{id:3,name:"टमाटर",cat:"सब्जी",price:35,unit:"किलो",emoji:"🍅"},
+{id:4,name:"भिंडी",cat:"सब्जी",price:40,unit:"किलो",emoji:"🥬"},
+{id:5,name:"बैंगन",cat:"सब्जी",price:30,unit:"किलो",emoji:"🍆"},
+{id:6,name:"फूलगोभी",cat:"सब्जी",price:35,unit:"पीस",emoji:"🥦"},
+{id:7,name:"हरी मिर्च",cat:"सब्जी",price:50,unit:"किलो",emoji:"🌶️"},
+{id:8,name:"धनिया",cat:"सब्जी",price:15,unit:"गड्डी",emoji:"🌿"},
+{id:9,name:"सेब",cat:"फल",price:120,unit:"किलो",emoji:"🍎"},
+{id:10,name:"केला",cat:"फल",price:50,unit:"दर्जन",emoji:"🍌"},
+{id:11,name:"अमरूद",cat:"फल",price:60,unit:"किलो",emoji:"🍐"},
+{id:12,name:"संतरा",cat:"फल",price:80,unit:"किलो",emoji:"🍊"}
+];
+let cart={},filter="all";
+function renderProducts(){
+ const q=$("search").value.trim().toLowerCase();
+ $("products").innerHTML=products.filter(p=>(filter==="all"||p.cat===filter)&&p.name.toLowerCase().includes(q)).map(p=>`<article class="card"><div class="emoji">${p.emoji}</div><h3>${p.name}</h3><div class="muted">${p.cat}</div><div class="price">₹${p.price} / ${p.unit}</div><button data-add="${p.id}">कार्ट में जोड़ें</button></article>`).join("");
+}
+function renderCart(){
+ const entries=Object.entries(cart).filter(([id,n])=>n>0);
+ $("cartCount").textContent=entries.reduce((s,[id,n])=>s+n,0);
+ if(!entries.length){$("cartItems").textContent="कार्ट खाली है।";$("cartTotal").textContent="कुल: ₹0";return;}
+ $("cartItems").innerHTML=entries.map(([id,n])=>{const p=products.find(x=>x.id==id);return `<div class="cartline"><span>${p.name} × ${n}</span><span class="qty"><button class="secondary" data-minus="${id}">−</button> ${n} <button class="secondary" data-plus="${id}">+</button></span><b>₹${p.price*n}</b></div>`}).join("");
+ const total=entries.reduce((s,[id,n])=>s+products.find(p=>p.id==id).price*n,0);
+ $("cartTotal").textContent="कुल: ₹"+total;
+}
+$("products").addEventListener("click",e=>{const id=e.target.dataset.add;if(id){cart[id]=(cart[id]||0)+1;renderCart();}});
+$("cartItems").addEventListener("click",e=>{const id=e.target.dataset.plus||e.target.dataset.minus;if(!id)return;cart[id]=(cart[id]||0)+(e.target.dataset.plus?1:-1);if(cart[id]<=0)delete cart[id];renderCart();});
+$("search").addEventListener("input",renderProducts);
+document.querySelectorAll("[data-filter]").forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.filter;document.querySelectorAll("[data-filter]").forEach(x=>x.classList.toggle("active",x===b));renderProducts();}));
+$("showCart").onclick=()=>$("cartPanel").scrollIntoView({behavior:"smooth"});
+$("orderForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ if(!Object.keys(cart).length){$("orderStatus").textContent="पहले कार्ट में सामान जोड़ें।";return;}
+ if(!auth||!auth.currentUser){$("orderStatus").textContent="ऑर्डर से पहले मोबाइल OTP Login करें।";$("loginModal").classList.remove("hidden");return;}
+ const lines=Object.entries(cart).map(([id,n])=>{const p=products.find(x=>x.id==id);return `${p.name}: ${n} ${p.unit} = ₹${p.price*n}`});
+ const total=Object.entries(cart).reduce((s,[id,n])=>s+products.find(p=>p.id==id).price*n,0);
+ const summary=`FarmSetu Order\\nनाम: ${$("customerName").value}\\nमोबाइल: ${$("customerPhone").value}\\nपता: ${$("customerAddress").value}\\n\\n${lines.join("\\n")}\\n\\nकुल: ₹${total}\\nनोट: यह ऑर्डर सारांश है, अभी सर्वर पर जमा नहीं हुआ है।`;
+ $("orderSummary").value=summary;$("orderSummary").classList.remove("hidden");$("copyOrder").classList.remove("hidden");$("orderStatus").textContent="सारांश तैयार है। इसे कॉपी करके FarmSetu टीम को भेजें।";
+});
+$("copyOrder").onclick=async()=>{await navigator.clipboard.writeText($("orderSummary").value);$("orderStatus").textContent="सारांश कॉपी हो गया।";};
+$("loginOpen").onclick=()=>$("loginModal").classList.remove("hidden");
+$("loginClose").onclick=()=>$("loginModal").classList.add("hidden");
+$("sendOtp").onclick=async()=>{
+ if(!auth){$("loginStatus").textContent="Firebase Config अभी नहीं भरा गया है।";return;}
+ try{
+  if(!recaptcha)recaptcha=new RecaptchaVerifier(auth,"recaptcha-container",{size:"normal"});
+  confirmation=await signInWithPhoneNumber(auth,$("phoneInput").value.trim(),recaptcha);
+  $("otpArea").classList.remove("hidden");$("loginStatus").textContent="OTP भेज दिया गया है।";
+ }catch(e){$("loginStatus").textContent="OTP नहीं भेजा जा सका: "+e.message;if(recaptcha){recaptcha.clear();recaptcha=null;}}
+};
+$("verifyOtp").onclick=async()=>{
+ try{await confirmation.confirm($("otpInput").value.trim());$("loginStatus").textContent="Login सफल!";$("loginModal").classList.add("hidden");}
+ catch(e){$("loginStatus").textContent="OTP गलत या expire हो गया है: "+e.message;}
+};
+$("logoutBtn").onclick=()=>auth&&signOut(auth);
+renderProducts();renderCart();
+</script>
+</body></html>
